@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Intake · Agape LLC</title>
+<meta name="description" content="Tell us about your practice and we'll route you to the right Agape LLC supply team: podiatry or wound care.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="intake.css">
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<div class="nav-shell" id="navShell">
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.png" alt="" width="164" height="164"><span>Agape LLC</span></a>
+    <a class="link" href="index.html#home">Home</a>
+    <a class="link" href="index.html#solutions">Solutions</a>
+    <a class="link" href="index.html#products">Products</a>
+    <a class="link" href="index.html#who-we-serve">Who We Serve</a>
+    <a class="link" href="index.html#why-agape">Why Agape</a>
+    <a class="link" href="index.html#contact">Contact</a>
+    <a class="btn" href="intake.html" aria-current="page">Request a Quote</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ================= PAGE HEADER ================= -->
+  <div class="hero hero--home hero--page">
+    <div class="hero-frame">
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="dot"></i>Supply intake</span>
+          <h1 class="heading">Get matched to the <span class="accent">right team</span></h1>
+          <p class="subtitle">Answer a few quick questions about your practice. We'll route your request to our podiatry or wound care supply team and come back with a custom quote.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTAKE FUNNEL ================= -->
+  <div class="sheet on-light intake-sheet">
+    <section>
+      <div class="wrap">
+        <div class="intake">
+
+          <!-- Progress -->
+          <ol class="intake-progress" aria-label="Progress">
+            <li data-step-dot="1"><span>Practice</span></li>
+            <li data-step-dot="2"><span>Needs</span></li>
+            <li data-step-dot="3"><span>Ordering</span></li>
+            <li data-step-dot="4"><span>Contact</span></li>
+          </ol>
+
+          <form class="form intake-form" id="intakeForm" novalidate>
+            <!-- Routing result, filled in by intake.js -->
+            <input type="hidden" name="route">
+            <input type="hidden" name="route_team">
+
+            <!-- ---------- STEP 1: Practice type (routing) ---------- -->
+            <fieldset class="step" data-step="1">
+              <legend class="step-title" tabindex="-1">Which best describes your practice?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="practice" value="podiatry" required><span><strong>Podiatry / foot &amp; ankle</strong><small>Podiatrists, foot and ankle surgeons, limb-salvage clinics</small></span></label>
+                <label class="choice"><input type="radio" name="practice" value="wound-clinic"><span><strong>Wound care clinic or center</strong><small>Outpatient wound centers and hyperbaric programs</small></span></label>
+                <label class="choice"><input type="radio" name="practice" value="skilled-nursing"><span><strong>Skilled nursing / long-term care</strong><small>SNFs, assisted living and memory care communities</small></span></label>
+                <label class="choice"><input type="radio" name="practice" value="home-health"><span><strong>Home health or hospice</strong><small>Agencies providing wound care in the home</small></span></label>
+                <label class="choice"><input type="radio" name="practice" value="multi-specialty"><span><strong>Multi-specialty or other clinic</strong><small>Primary care, urgent care, vascular, dermatology and others</small></span></label>
+              </div>
+
+              <!-- Tie-breaker, only shown for multi-specialty / other -->
+              <div class="tiebreak" id="tiebreak" hidden>
+                <p class="tiebreak-q" id="tiebreakLabel">Where do most of your patients' wounds occur?</p>
+                <div class="choices choices--row" role="radiogroup" aria-labelledby="tiebreakLabel">
+                  <label class="choice choice--compact"><input type="radio" name="wound_location" value="foot-ankle"><span><strong>Mostly foot &amp; ankle</strong></span></label>
+                  <label class="choice choice--compact"><input type="radio" name="wound_location" value="other"><span><strong>Other areas or a mix</strong></span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- ---------- STEP 2a: Podiatry needs ---------- -->
+            <fieldset class="step" data-step="2" data-route="podiatry" hidden>
+              <legend class="step-title" tabindex="-1">What does your podiatry practice treat most?</legend>
+              <p class="step-hint">Choose all that apply.</p>
+              <div class="checks" data-required-group="focus">
+                <label><input type="checkbox" name="focus" value="Diabetic foot ulcers"> Diabetic foot ulcers</label>
+                <label><input type="checkbox" name="focus" value="Post-op foot & ankle"> Post-op foot &amp; ankle</label>
+                <label><input type="checkbox" name="focus" value="Offloading & pressure relief"> Offloading &amp; pressure relief</label>
+                <label><input type="checkbox" name="focus" value="Nail & skin procedures"> Nail &amp; skin procedures</label>
+                <label><input type="checkbox" name="focus" value="Lower-leg ulcers"> Lower-leg ulcers</label>
+              </div>
+              <label>Number of providers
+                <select name="size" required>
+                  <option value="">Choose one</option>
+                  <option>1</option><option>2–4</option><option>5–9</option><option>10+</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <!-- ---------- STEP 2b: Wound care needs ---------- -->
+            <fieldset class="step" data-step="2" data-route="woundcare" hidden>
+              <legend class="step-title" tabindex="-1">Which wounds do you manage most?</legend>
+              <p class="step-hint">Choose all that apply.</p>
+              <div class="checks" data-required-group="focus">
+                <label><input type="checkbox" name="focus" value="Pressure injuries"> Pressure injuries</label>
+                <label><input type="checkbox" name="focus" value="Venous leg ulcers"> Venous leg ulcers</label>
+                <label><input type="checkbox" name="focus" value="Diabetic ulcers"> Diabetic ulcers</label>
+                <label><input type="checkbox" name="focus" value="Surgical wounds"> Surgical wounds</label>
+                <label><input type="checkbox" name="focus" value="Skin tears & burns"> Skin tears &amp; burns</label>
+              </div>
+              <label>Patients or beds served
+                <select name="size" required>
+                  <option value="">Choose one</option>
+                  <option>Under 25</option><option>25–99</option><option>100–249</option><option>250+</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <!-- ---------- STEP 3: Ordering ---------- -->
+            <fieldset class="step" data-step="3" hidden>
+              <legend class="step-title" tabindex="-1">Which supplies do you need?</legend>
+              <p class="step-hint">Choose all that apply. <span id="productHint"></span></p>
+              <div class="checks" data-required-group="products">
+                <label><input type="checkbox" name="products" value="Primary & Secondary Dressings"> Primary &amp; secondary dressings</label>
+                <label><input type="checkbox" name="products" value="Compression & Offloading"> Compression &amp; offloading</label>
+                <label><input type="checkbox" name="products" value="Cleansing & Antimicrobial Care"> Cleansing &amp; antimicrobial care</label>
+                <label><input type="checkbox" name="products" value="Tapes, Fixation & Securement"> Tapes, fixation &amp; securement</label>
+                <label><input type="checkbox" name="products" value="Dressing Change Kits & PPE"> Dressing change kits &amp; PPE</label>
+              </div>
+              <div class="row2">
+                <label>How often do you reorder?
+                  <select name="frequency" required>
+                    <option value="">Choose one</option>
+                    <option>Weekly</option><option>Every 2 weeks</option><option>Monthly</option><option>As needed</option>
+                  </select>
+                </label>
+                <label>When do you need supplies?
+                  <select name="timeline" required>
+                    <option value="">Choose one</option>
+                    <option>Within 2 weeks</option><option>This month</option><option>In 1–3 months</option><option>Just comparing options</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- ---------- STEP 4: Contact ---------- -->
+            <fieldset class="step" data-step="4" hidden>
+              <legend class="step-title" tabindex="-1">Where should we send your quote?</legend>
+              <div class="row2">
+                <label>Full name<input name="name" required autocomplete="name"></label>
+                <label>Role<input name="role" placeholder="e.g., Practice Manager" autocomplete="organization-title"></label>
+              </div>
+              <label>Practice / facility name<input name="org" required autocomplete="organization"></label>
+              <div class="row2">
+                <label>Email address<input name="email" type="email" required autocomplete="email"></label>
+                <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
+              </div>
+              <div class="row2">
+                <label>State<input name="state" autocomplete="address-level1"></label>
+                <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+              </div>
+              <label>Anything else? (optional)<textarea name="message" rows="3" placeholder="Current products, quantities, or brands you use"></textarea></label>
+              <p class="form-note">Please don't include patient information. By submitting, you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+            </fieldset>
+
+            <p class="intake-error" id="intakeError" role="alert"></p>
+
+            <div class="intake-nav">
+              <button class="btn intake-back" type="button" id="backBtn" hidden>Back</button>
+              <button class="btn btn--jade" type="button" id="nextBtn">Continue</button>
+              <button class="btn btn--jade" type="submit" id="submitBtn" hidden>Send my request</button>
+            </div>
+          </form>
+
+          <!-- ---------- RESULT ---------- -->
+          <div class="intake-result" id="intakeResult" hidden tabindex="-1">
+            <span class="eyebrow"><i class="dot"></i><span data-result="label"></span> track</span>
+            <h2 class="section-heading">You're routed to our <span class="accent" data-result="team"></span></h2>
+            <p class="lead" data-result="intro"></p>
+            <ol class="result-steps">
+              <li><strong>We review your needs.</strong> Your answers go straight to the <span data-result="team"></span>.</li>
+              <li><strong>You get a custom quote.</strong> Matched to the supplies you selected, with clear pricing.</li>
+              <li><strong>We set up delivery.</strong> One-time orders or recurring deliveries on your schedule.</li>
+            </ol>
+            <div class="result-summary">
+              <h3>Your request</h3>
+              <dl id="resultSummary"></dl>
+            </div>
+            <p class="result-preview" id="resultPreview" hidden>Preview mode: this funnel isn't connected to a CRM yet, so nothing was sent.</p>
+            <a class="btn btn--jade" href="index.html">Back to home</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<div class="foot-band foot-band--dark">
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="brand brand--footer" href="index.html"><img class="brand-mark" src="assets/logo-mark.png" alt="" width="164" height="164"><span>Agape LLC</span></a>
+          <p class="foot-tagline">Agape LLC — Dependable Wound Care Supplies for Clinics and Care Communities.</p>
+          <ul class="social" aria-label="Agape LLC on social media">
+            <!-- TODO: replace "#" with the real profile links -->
+            <li><a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9c0-.55.45-1 1-1z"/></svg></a></li>
+            <li><a href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a></li>
+            <li><a href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#products">Product Catalog</a></li>
+            <li><a href="index.html#who-we-serve">Who We Serve</a></li>
+            <li><a href="intake.html" aria-current="page">Request a Quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="foot-contact">
+            <li>[info@agapellc.com]</li>
+            <li>[(XXX) XXX-XXXX]</li>
+            <li>[Mon–Fri, 8:00 AM – 5:00 PM]</li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal"><span>© 2026 Agape LLC. All rights reserved.</span></div>
+    </div>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+<script src="intake.js"></script>
+</body>
+</html>

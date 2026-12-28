@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Agape LLC — Supply intake funnel (intake.html)
+   Builds on styles.css (tokens, .form, .btn, .sheet, nav and footer).
+   --------------------------------------------------------------------------
+   1. Layout
+   2. Progress bar
+   3. Steps
+   4. Choice cards (step 1)
+   5. Checkbox lists
+   6. Errors and buttons
+   7. Result screen
+   ========================================================================== */
+
+/* 1. Layout */
+.intake-sheet { margin-top: 12px; }
+.intake { max-width: 760px; margin: 0 auto; scroll-margin-top: var(--nav-offset); }
+.intake-form { gap: 24px; padding: 40px; }
+.intake-form[hidden],
+.intake-progress[hidden] { display: none; }
+
+/* 2. Progress bar */
+.intake-progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.intake-progress li {
+  counter-increment: step;
+  padding-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-600);
+  border-top: 3px solid var(--oat-200);
+}
+.intake-progress li span::before { content: counter(step) ". "; }
+.intake-progress li.is-done { border-top-color: var(--jade-600); }
+.intake-progress li.is-current { border-top-color: var(--jade-600); color: var(--forest-900); }
+
+/* 3. Steps */
+.step {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.step[hidden] { display: none; }
+.step-title {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--forest-900);
+}
+.step-title:focus { outline: none; }
+.step-hint { margin: -10px 0 0; font-size: 14px; color: var(--gray-600); }
+
+/* 4. Choice cards (step 1) */
+.choices { display: grid; gap: 10px; border-radius: var(--r-md); }
+.choices--row { grid-template-columns: 1fr 1fr; }
+.form .choice {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  font-weight: 400;
+  border: 1px solid var(--hairline-ink);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.form .choice:hover { border-color: var(--jade-600); }
+.form .choice:has(input:checked) { border-color: var(--jade-600); background: var(--mist-50); box-shadow: inset 0 0 0 1px var(--jade-600); }
+.form .choice input { margin: 3px 0 0; accent-color: var(--jade-600); width: 18px; height: 18px; flex: none; }
+.choice span { display: grid; gap: 2px; }
+.choice strong { font-size: 16px; font-weight: 600; color: var(--forest-900); }
+.choice small { font-size: 14px; color: var(--gray-600); }
+.choice--compact { align-items: center; }
+
+.tiebreak { display: grid; gap: 10px; padding-top: 8px; }
+.tiebreak[hidden] { display: none; }
+.tiebreak-q { margin: 0; font-size: 16px; font-weight: 600; color: var(--forest-900); }
+
+/* 5. Checkbox lists */
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  padding: 4px;
+  border-radius: var(--r-md);
+}
+.form .checks label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--forest-900);
+  cursor: pointer;
+}
+.form .checks input { width: 18px; height: 18px; accent-color: var(--jade-600); }
+
+/* 6. Errors and buttons */
+.choices[aria-invalid="true"],
+.checks[aria-invalid="true"] { outline: 2px solid #c2410c; outline-offset: 4px; }
+.form [aria-invalid="true"]:is(input, select, textarea) { border-bottom-color: #c2410c; }
+.intake-error { margin: 0; font-size: 14px; font-weight: 500; color: #c2410c; }
+.intake-error:empty { display: none; }
+
+.intake-nav { display: flex; justify-content: space-between; gap: 12px; }
+.intake-nav .btn[hidden] { display: none; }
+.intake-nav #nextBtn,
+.intake-nav #submitBtn { margin-left: auto; }
+.intake-back {
+  background: transparent;
+  color: var(--forest-900);
+  border-color: var(--hairline-ink);
+}
+.btn:disabled { opacity: .6; cursor: progress; }
+
+/* 7. Result screen */
+.intake-result {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding: 40px;
+  background: var(--paper-0);
+  border-radius: var(--r-md);
+}
+.intake-result[hidden] { display: none; }
+.intake-result:focus { outline: none; }
+.result-steps { display: grid; gap: 10px; margin: 0; padding-left: 22px; color: var(--moss-800); line-height: 1.6; }
+.result-steps li::marker { color: var(--jade-600); font-weight: 600; }
+.result-steps strong { color: var(--forest-900); }
+.result-summary {
+  width: 100%;
+  padding: 20px 24px;
+  background: var(--mist-50);
+  border-left: 3px solid var(--jade-600);
+  border-radius: var(--r-sm);
+}
+.result-summary h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.result-summary dl { display: grid; gap: 8px; margin: 0; }
+.result-summary dl div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; font-size: 15px; }
+.result-summary dt { color: var(--gray-600); }
+.result-summary dd { margin: 0; color: var(--forest-900); }
+.result-preview { margin: 0; font-size: 13px; color: var(--gray-600); }
+
+@media (max-width: 640px) {
+  .intake-form, .intake-result { padding: 24px 20px; }
+  .checks, .choices--row { grid-template-columns: 1fr; }
+  .intake-progress li { font-size: 12px; }
+  .result-summary dl div { grid-template-columns: 1fr; gap: 2px; }
+}
