@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Agape LLC — Stylesheet
+   Freedom Health Venture — Stylesheet
    ==========================================================================
 
    TABLE OF CONTENTS
@@ -12,7 +12,7 @@
    07. Hero + trust strip
    08. Product catalog
    09. Tiles (Who We Serve)
-   10. Features (Why Agape)
+   10. Features (Why Us)
    11. Steps (How It Works)
    12. Contact (form + details card)
    13. Footer
@@ -540,7 +540,7 @@ section { padding: 96px 0; }
 
 
 /* ==========================================================================
-   10. Features (Why Agape)
+   10. Features (Why Us)
    ========================================================================== */
 .features {
   display: grid;

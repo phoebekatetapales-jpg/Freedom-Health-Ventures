@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Agape LLC — Supply intake funnel (intake.html)
+   Freedom Health Venture — Supply intake funnel (intake.html)
    --------------------------------------------------------------------------
    One intake form that routes each lead to the right specialty team.
 
@@ -193,7 +193,7 @@
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => {
       if (params.get(k)) lead[k] = params.get(k);
     });
-    lead.tags = ['agape-intake', `route:${route}`, `practice:${lead.practice}`];
+    lead.tags = ['fhv-intake', `route:${route}`, `practice:${lead.practice}`];
     lead.source_page = location.href.split('?')[0];
     lead.submitted_at = new Date().toISOString();
     return lead;
