@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Freedom Health Venture — Supply intake funnel (intake.html)
+   Freedom Health Ventures — Supply intake funnel (intake.html)
    --------------------------------------------------------------------------
    One intake form that routes each lead to the right specialty team.
 
