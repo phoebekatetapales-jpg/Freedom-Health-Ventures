@@ -6,9 +6,8 @@
    01. Mobile menu
    02. Hide nav on scroll
    03. Highlight current section in the nav
-   04. Contact form
-   05. Scroll animations
-   06. Init
+   04. Scroll animations
+   05. Init
    ========================================================================== */
 
 const nav = document.getElementById('nav');
@@ -79,23 +78,7 @@ function setupActiveLinks() {
 
 
 /* ==========================================================================
-   04. Contact form
-   Preview only: not connected to a CRM or inbox yet.
-   ========================================================================== */
-
-document.querySelectorAll('form[data-form]').forEach(form => {
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const ok = form.querySelector('.ok');
-    ok.textContent = 'Thank you! This form is in preview and isn’t connected yet. '
-      + 'Once it’s linked, your quote request will go straight to our team.';
-    ok.classList.add('show');
-  });
-});
-
-
-/* ==========================================================================
-   05. Scroll animations
+   04. Scroll animations
    Elements fade up as they enter the screen; items in grids appear one
    after another. Styles live in styles.css (section 14).
    ========================================================================== */
@@ -103,6 +86,7 @@ document.querySelectorAll('form[data-form]').forEach(form => {
 // Single blocks that fade up on their own
 const REVEAL_SINGLE = [
   '.form',
+  '.quote-start',
   '.contact-card',
 ];
 
@@ -173,7 +157,7 @@ function setupParallax() {
 
 
 /* ==========================================================================
-   06. Init
+   05. Init
    ========================================================================== */
 
 setupActiveLinks();

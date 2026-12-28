@@ -211,31 +211,18 @@
           <p class="lead">Whether you are looking to replace an unreliable vendor, consolidate your ordering, or request pricing on specific dressings, our team is ready to help.</p>
         </div>
         <div class="book-grid">
-          <form class="form" data-form>
-            <div class="row2">
-              <label>Full name<input name="name" required autocomplete="name"></label>
-              <label>Role<input name="role" placeholder="e.g., Director of Nursing" autocomplete="organization-title"></label>
+          <div class="quote-start">
+            <h3>Start your quote</h3>
+            <p>Answer a few quick questions about your practice and the supplies you need. We'll route your request to the right team, podiatry or wound care, and come back with a custom quote.</p>
+            <a class="btn btn--jade" href="intake.html">Request a Quote</a>
+            <div class="quote-paths">
+              <span>Or jump straight in:</span>
+              <a href="intake.html?practice=podiatry">Podiatry practice</a>
+              <a href="intake.html?practice=wound-clinic">Wound care clinic</a>
+              <a href="intake.html?practice=skilled-nursing">Skilled nursing</a>
+              <a href="intake.html?practice=home-health">Home health</a>
             </div>
-            <label>Facility / organization name<input name="org" required autocomplete="organization"></label>
-            <label>Facility type
-              <select name="facility" required>
-                <option value="">Choose one</option>
-                <option>Clinic</option>
-                <option>Skilled Nursing</option>
-                <option>Assisted Living</option>
-                <option>Home Health</option>
-                <option>Other</option>
-              </select>
-            </label>
-            <div class="row2">
-              <label>Email address<input name="email" type="email" required autocomplete="email"></label>
-              <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
-            </div>
-            <label>Message / supplies needed<textarea name="message" rows="4" placeholder="Products, quantities, or how often you reorder"></textarea></label>
-            <button class="btn btn--jade" type="submit">Request a Quote</button>
-            <p class="form-note">Please don't include patient information. By submitting, you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
-            <div class="ok" role="status"></div>
-          </form>
+          </div>
 
           <aside class="contact-card" aria-label="Contact details">
             <h3>Talk to our team</h3>
