@@ -31,16 +31,12 @@
 <main>
 
   <!-- ================= 2. HERO ================= -->
-  <div class="hero hero--home" id="home">
+  <div class="hero hero--home hero--photo" id="home">
     <div class="hero-frame">
-      <svg class="art" viewBox="0 0 1400 860" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-        <path d="M640 860 C 820 760, 900 520, 1120 420" fill="none" stroke="#5ee8a8" stroke-width="1.5" opacity=".7"/>
-        <path d="M720 860 C 980 820, 1040 300, 1300 220" fill="none" stroke="#7dd4bb" stroke-width="1.5" opacity=".5"/>
-        <path d="M900 860 C 1100 760, 1200 600, 1400 560" fill="none" stroke="#5ee8a8" stroke-width="1.5" opacity=".35"/>
-        <circle cx="1120" cy="420" r="5" fill="#5ee8a8"/><circle cx="1300" cy="220" r="5" fill="#7dd4bb"/>
-        <rect x="1010" y="120" width="300" height="180" rx="12" fill="#efeae2" opacity=".08"/>
-        <rect x="1120" y="470" width="200" height="120" rx="8" fill="#5ee8a8" opacity=".08"/>
-      </svg>
+      <img class="art hero-photo"
+           src="assets/hero-bg-1400.webp"
+           srcset="assets/hero-bg-800.webp 800w, assets/hero-bg-1400.webp 1400w, assets/hero-bg-2400.webp 2400w"
+           sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
       <div class="wrap">
         <div class="hero-copy">
           <span class="eyebrow"><i class="dot"></i>Wound care supplies for clinics and care communities</span>

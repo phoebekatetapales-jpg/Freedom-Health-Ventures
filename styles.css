@@ -316,6 +316,18 @@ section { padding: 96px 0; }
   border-radius: var(--r-md);
 }
 
+/* Small phones: keep the full name clear of the Menu button */
+@media (max-width: 480px) {
+  .brand { gap: 8px; font-size: 17px; }
+  .nav .brand-mark { width: 36px; height: 36px; }
+}
+@media (max-width: 360px) {
+  .brand { gap: 6px; font-size: 14px; letter-spacing: -.3px; }
+  .nav .brand-mark { width: 30px; height: 30px; }
+  .menu-btn { padding: 6px 10px; }
+  .nav { gap: 12px; padding: 0 12px 0 14px; }
+}
+
 .nav a.link {
   font-size: 15px;
   font-weight: 600;
@@ -402,6 +414,34 @@ section { padding: 96px 0; }
 
 .hero--home .hero-frame {
   background: radial-gradient(120% 90% at 85% 15%, #1f6a57 0%, var(--forest-900) 55%);
+}
+
+/* Homepage hero with a photo background.
+   The shade keeps the headline readable over the image's left side. */
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+.hero--photo .hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(11, 58, 46, .94) 0%, rgba(11, 58, 46, .82) 34%, rgba(11, 58, 46, .25) 62%, rgba(11, 58, 46, 0) 80%),
+    linear-gradient(0deg, rgba(11, 58, 46, .7) 0%, rgba(11, 58, 46, 0) 35%);
+}
+.hero--photo .hero-frame .wrap { z-index: 1; }
+.hero--photo .hero-copy { max-width: 700px; }
+
+@media (max-width: 860px) {
+  /* Narrow screens: text covers the whole image, so shade it evenly */
+  .hero-photo { object-position: 70% center; }
+  .hero--photo .hero-frame::after {
+    background: linear-gradient(0deg, rgba(11, 58, 46, .95) 0%, rgba(11, 58, 46, .82) 55%, rgba(11, 58, 46, .55) 100%);
+  }
 }
 
 /* Trust strip under the hero buttons */
