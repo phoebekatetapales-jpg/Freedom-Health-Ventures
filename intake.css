@@ -9,6 +9,7 @@
    5. Checkbox lists
    6. Errors and buttons
    7. Result screen
+   8. Booking calendar
    ========================================================================== */
 
 /* 1. Layout */
@@ -158,4 +159,23 @@
   .checks, .choices--row { grid-template-columns: 1fr; }
   .intake-progress li { font-size: 12px; }
   .result-summary dl div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* 8. Booking calendar (GoHighLevel widget on the result screen) */
+.result-booking {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding-top: 8px;
+}
+.result-booking[hidden] { display: none; }
+.result-booking h3 { margin: 0; font-size: 22px; font-weight: 400; color: var(--forest-900); }
+.result-booking p { margin: 0 0 8px; color: var(--moss-800); }
+.booking-frame {
+  width: 100%;
+  min-height: 680px;   /* GHL's embed script grows this to fit the calendar */
+  border: 1px solid var(--hairline-ink);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--paper-0);
 }

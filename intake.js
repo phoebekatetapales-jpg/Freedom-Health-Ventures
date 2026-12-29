@@ -19,12 +19,18 @@
      Set `webhook` to each team's CRM inbound webhook URL (for example a
      GoHighLevel "Inbound Webhook" trigger) to send leads there. While it is
      empty the funnel runs in preview mode and nothing is sent.
+     `calendar` is the GoHighLevel booking widget shown on the result screen.
+     Both teams share one calendar for now; give each its own URL to split them.
      ------------------------------------------------------------------------ */
+  const BOOKING_CALENDAR = 'https://api.leadconnectorhq.com/widget/booking/mLOAUAuR9DgnvKxJlVWl';
+  const BOOKING_EMBED_SCRIPT = 'https://link.msgsndr.com/js/form_embed.js';
+
   const ROUTES = {
     podiatry: {
       label: 'Podiatry',
       team: 'Podiatry Supply Team',
       webhook: '',
+      calendar: BOOKING_CALENDAR,
       intro: 'Our podiatry team focuses on foot and ankle wound care: diabetic foot ulcers, post-op dressings and offloading supplies.',
       hint: 'Podiatry practices usually start with dressings and compression & offloading.'
     },
@@ -32,6 +38,7 @@
       label: 'Wound Care',
       team: 'Wound Care Supply Team',
       webhook: '',
+      calendar: BOOKING_CALENDAR,
       intro: 'Our wound care team supports clinics, care communities and home health agencies with everyday and advanced wound supplies.',
       hint: 'Wound care teams usually start with dressings, cleansing and securement supplies.'
     }
@@ -243,12 +250,34 @@
       dl.append(row);
     });
 
+    loadBooking(r.calendar, lead);
     document.getElementById('resultPreview').hidden = sent;
     form.hidden = true;
     document.querySelector('.intake-progress').hidden = true;
     result.hidden = false;
     intake.scrollIntoView({ behavior: 'smooth', block: 'start' });
     result.focus({ preventScroll: true });
+  }
+
+  // Booking calendar: prefill the lead's details so they don't retype them
+  function loadBooking(calendarUrl, lead) {
+    const frame = result.querySelector('.booking-frame');
+    if (!calendarUrl) { frame.closest('.result-booking').hidden = true; return; }
+    const [first, ...rest] = (lead.name || '').trim().split(/\s+/);
+    const params = new URLSearchParams();
+    if (first) params.set('first_name', first);
+    if (rest.length) params.set('last_name', rest.join(' '));
+    if (lead.email) params.set('email', lead.email);
+    if (lead.phone) params.set('phone', lead.phone);
+    const query = params.toString();
+    frame.id = calendarUrl.split('/').pop() + '_' + Date.now(); // id format GHL's resizer expects
+    frame.src = calendarUrl + (query ? '?' + query : '');
+    if (!document.querySelector('script[src="' + BOOKING_EMBED_SCRIPT + '"]')) {
+      const script = document.createElement('script');
+      script.src = BOOKING_EMBED_SCRIPT;
+      script.async = true;
+      document.body.append(script);
+    }
   }
 
   form.addEventListener('submit', async (e) => {
