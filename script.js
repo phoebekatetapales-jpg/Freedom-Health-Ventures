@@ -115,6 +115,7 @@ function setupReveal() {
     document.querySelectorAll(selector).forEach(group => {
       [...group.children].forEach((child, i) => {
         if (child.closest('.reveal')) return; // already animated by a parent
+        if (child.hasAttribute('data-no-reveal')) return; // positioned with its own transform
         child.classList.add('reveal');
         child.style.setProperty('--reveal-delay', Math.min(i * STAGGER_MS, STAGGER_MAX_MS) + 'ms');
       });
@@ -156,6 +157,13 @@ function setupParallax() {
 }
 
 
+// Tap the pill in "Why choose us" to open it on touch screens (hover covers mice)
+function setupPill() {
+  const pill = document.querySelector('.features-pill');
+  if (!pill) return;
+  pill.addEventListener('click', () => pill.classList.toggle('is-open'));
+}
+
 /* ==========================================================================
    05. Init
    ========================================================================== */
@@ -163,3 +171,4 @@ function setupParallax() {
 setupActiveLinks();
 setupReveal();
 setupParallax();
+setupPill();
