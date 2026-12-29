@@ -663,8 +663,8 @@ section { padding: 96px 0; }
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 132px;
-  height: 132px;
+  width: 184px;
+  height: 184px;
   border-radius: 50%;
   background: var(--linen-100);
   box-shadow: 0 0 0 1px var(--hairline-ink), 0 0 0 10px var(--linen-100);
@@ -681,8 +681,8 @@ section { padding: 96px 0; }
   animation: pill-pulse 3.2s ease-out infinite;
 }
 .pill-svg {
-  width: 104px;
-  height: 104px;
+  width: 156px;
+  height: 156px;
   overflow: visible;
   animation: pill-float 5s ease-in-out infinite;
 }
@@ -731,13 +731,13 @@ section { padding: 96px 0; }
 }
 @keyframes pill-pulse {
   0% { opacity: .5; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.35); }
+  100% { opacity: 0; transform: scale(1.25); }
 }
 
 /* Make room for the badge beside the centre line */
 @media (min-width: 761px) {
-  .feature { padding-right: 88px; }
-  .feature:nth-child(even) { padding-left: 88px; padding-right: 0; }
+  .feature { padding-right: 116px; }
+  .feature:nth-child(even) { padding-left: 116px; padding-right: 0; }
 }
 
 /* Phones: one column, so the badge sits between the second and third feature */
@@ -748,8 +748,8 @@ section { padding: 96px 0; }
     left: auto;
     order: 2;
     justify-self: center;
-    width: 112px;
-    height: 112px;
+    width: 156px;
+    height: 156px;
     margin: 28px 0 0;
     transform: none;
     box-shadow: 0 0 0 1px var(--hairline-ink);
@@ -758,7 +758,7 @@ section { padding: 96px 0; }
   .feature:nth-child(2) { order: 1; }
   .feature:nth-child(n + 3) { order: 3; }
   .feature:nth-child(3) { border-top: 1px solid var(--hairline-ink); margin-top: 28px; }
-  .pill-svg { width: 88px; height: 88px; }
+  .pill-svg { width: 128px; height: 128px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
