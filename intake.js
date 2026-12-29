@@ -2,12 +2,14 @@
    Freedom Health Ventures — Supply intake funnel (intake.html)
    --------------------------------------------------------------------------
    One intake form that routes each lead to the right specialty team.
+   Steps 1-3 are questions; step 4 is the team's GoHighLevel booking
+   calendar, whose own form collects the contact details.
 
-   1. Routing config   <- edit team names / CRM webhooks here
+   1. Routing config   <- edit team names / calendars here
    2. Routing rules
    3. Step navigation
    4. Validation
-   5. Submit + result screen
+   5. Booking step (calendar)
    6. Init (supports ?practice=podiatry etc. to skip step 1 from ads/links)
    ========================================================================== */
 (function () {
@@ -16,11 +18,12 @@
 
   /* ------------------------------------------------------------------------
      1. Routing config
-     Set `webhook` to each team's CRM inbound webhook URL (for example a
-     GoHighLevel "Inbound Webhook" trigger) to send leads there. While it is
-     empty the funnel runs in preview mode and nothing is sent.
-     `calendar` is the GoHighLevel booking widget shown on the result screen.
-     Both teams share one calendar for now; give each its own URL to split them.
+     `calendar` is the GoHighLevel booking widget shown in step 4. Both teams
+     share one calendar for now; give each team its own calendar URL to route
+     bookings to the right staff.
+     The funnel answers are added to the calendar URL as query parameters
+     (see BOOKING_PARAMS). To store them on the contact, add hidden fields with
+     the same names to the calendar's booking form in GoHighLevel.
      ------------------------------------------------------------------------ */
   const BOOKING_CALENDAR = 'https://api.leadconnectorhq.com/widget/booking/mLOAUAuR9DgnvKxJlVWl';
   const BOOKING_EMBED_SCRIPT = 'https://link.msgsndr.com/js/form_embed.js';
@@ -29,7 +32,6 @@
     podiatry: {
       label: 'Podiatry',
       team: 'Podiatry Supply Team',
-      webhook: '',
       calendar: BOOKING_CALENDAR,
       intro: 'Our podiatry team focuses on foot and ankle wound care: diabetic foot ulcers, post-op dressings and offloading supplies.',
       hint: 'Podiatry practices usually start with dressings and compression & offloading.'
@@ -37,7 +39,6 @@
     woundcare: {
       label: 'Wound Care',
       team: 'Wound Care Supply Team',
-      webhook: '',
       calendar: BOOKING_CALENDAR,
       intro: 'Our wound care team supports clinics, care communities and home health agencies with everyday and advanced wound supplies.',
       hint: 'Wound care teams usually start with dressings, cleansing and securement supplies.'
@@ -66,7 +67,7 @@
   /* ------------------------------------------------------------------------
      3. Step navigation
      ------------------------------------------------------------------------ */
-  const TOTAL_STEPS = 4;
+  const TOTAL_STEPS = 3; // question steps; step 4 is the booking calendar
   const steps = [...form.querySelectorAll('.step')];
   const dots = [...document.querySelectorAll('[data-step-dot]')];
   const tiebreak = document.getElementById('tiebreak');
@@ -80,7 +81,6 @@
   let current = 1;
   let route = null;
 
-  const value = (name) => (form.elements[name] && form.elements[name].value) || '';
   const checked = (name) => {
     const el = form.querySelector(`input[name="${name}"]:checked`);
     return el ? el.value : '';
@@ -92,19 +92,25 @@
     return steps.find((s) => +s.dataset.step === n && (!s.dataset.route || s.dataset.route === route));
   }
 
-  function showStep(n, focus = true) {
-    current = n;
-    steps.forEach((s) => {
-      const isBranch = !!s.dataset.route;
-      const onRoute = !isBranch || s.dataset.route === route;
-      s.hidden = +s.dataset.step !== n || !onRoute;
-      s.disabled = isBranch && !onRoute;
-    });
+  function setProgress(n) {
     dots.forEach((d) => {
       const i = +d.dataset.stepDot;
       d.classList.toggle('is-done', i < n);
       d.classList.toggle('is-current', i === n);
       if (i === n) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+    });
+  }
+
+  function showStep(n, focus = true) {
+    current = n;
+    form.hidden = false;
+    result.hidden = true;
+    setProgress(n);
+    steps.forEach((s) => {
+      const isBranch = !!s.dataset.route;
+      const onRoute = !isBranch || s.dataset.route === route;
+      s.hidden = +s.dataset.step !== n || !onRoute;
+      s.disabled = isBranch && !onRoute;
     });
     backBtn.hidden = n === 1;
     nextBtn.hidden = n === TOTAL_STEPS;
@@ -186,41 +192,51 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Submit + result screen
+     5. Booking step (calendar)
      ------------------------------------------------------------------------ */
-  function buildLead() {
+  function collectAnswers() {
     const data = new FormData(form); // disabled (off-route) fields are excluded
-    const lead = {};
+    const answers = {};
     for (const [k, v] of data.entries()) {
-      if (lead[k] === undefined) lead[k] = v;
-      else lead[k] = [].concat(lead[k], v);
+      if (answers[k] === undefined) answers[k] = v;
+      else answers[k] = [].concat(answers[k], v);
     }
-    ['focus', 'products'].forEach((k) => { lead[k] = [].concat(lead[k] || []); });
-    const params = new URLSearchParams(location.search);
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => {
-      if (params.get(k)) lead[k] = params.get(k);
-    });
-    lead.tags = ['fhv-intake', `route:${route}`, `practice:${lead.practice}`];
-    lead.source_page = location.href.split('?')[0];
-    lead.submitted_at = new Date().toISOString();
-    return lead;
+    ['focus', 'products'].forEach((k) => { answers[k] = [].concat(answers[k] || []); });
+    return answers;
   }
 
-  async function sendLead(lead) {
-    const url = ROUTES[route].webhook;
-    if (!url) return false; // preview mode
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(lead)
+  // Answers passed to the calendar URL (names to use for GHL hidden fields)
+  const BOOKING_PARAMS = ['route', 'route_team', 'practice', 'wound_location', 'focus', 'size', 'products', 'frequency', 'timeline'];
+  const UTM_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+
+  function bookingUrl(calendarUrl, answers) {
+    const params = new URLSearchParams();
+    BOOKING_PARAMS.forEach((k) => {
+      const v = answers[k];
+      if (v && (!Array.isArray(v) || v.length)) params.set(k, Array.isArray(v) ? v.join(', ') : v);
     });
-    if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
-    return true;
+    const page = new URLSearchParams(location.search);
+    UTM_PARAMS.forEach((k) => { if (page.get(k)) params.set(k, page.get(k)); });
+    return calendarUrl + '?' + params.toString();
+  }
+
+  function loadBooking(calendarUrl, answers) {
+    const frame = result.querySelector('.booking-frame');
+    const src = bookingUrl(calendarUrl, answers);
+    if (frame.src === src) return; // answers unchanged: keep the loaded calendar
+    frame.id = calendarUrl.split('/').pop() + '_' + Date.now(); // id format GHL's resizer expects
+    frame.src = src;
+    if (!document.querySelector('script[src="' + BOOKING_EMBED_SCRIPT + '"]')) {
+      const script = document.createElement('script');
+      script.src = BOOKING_EMBED_SCRIPT;
+      script.async = true;
+      document.body.append(script);
+    }
   }
 
   const LABELS = {
     practice: 'Practice type', wound_location: 'Most wounds', focus: 'Focus', size: 'Size',
-    products: 'Supplies', frequency: 'Reorders', timeline: 'Needed', name: 'Name', org: 'Practice', email: 'Email'
+    products: 'Supplies', frequency: 'Reorders', timeline: 'Needed'
   };
   const PRACTICE_NAMES = {
     'podiatry': 'Podiatry / foot & ankle', 'wound-clinic': 'Wound care clinic or center',
@@ -228,16 +244,11 @@
     'multi-specialty': 'Multi-specialty or other clinic'
   };
 
-  function showResult(lead, sent) {
-    const r = ROUTES[route];
-    result.querySelectorAll('[data-result="label"]').forEach((el) => { el.textContent = r.label; });
-    result.querySelectorAll('[data-result="team"]').forEach((el) => { el.textContent = r.team; });
-    result.querySelector('[data-result="intro"]').textContent = r.intro;
-
+  function showSummary(answers) {
     const dl = document.getElementById('resultSummary');
     dl.replaceChildren();
     Object.keys(LABELS).forEach((k) => {
-      let v = lead[k];
+      let v = answers[k];
       if (!v || (Array.isArray(v) && !v.length)) return;
       if (k === 'practice') v = PRACTICE_NAMES[v];
       if (k === 'wound_location') v = v === 'foot-ankle' ? 'Foot & ankle' : 'Other areas or a mix';
@@ -249,52 +260,31 @@
       row.append(dt, dd);
       dl.append(row);
     });
+  }
 
-    loadBooking(r.calendar, lead);
-    document.getElementById('resultPreview').hidden = sent;
+  function showBooking() {
+    const r = ROUTES[route];
+    const answers = collectAnswers();
+    result.querySelectorAll('[data-result="label"]').forEach((el) => { el.textContent = r.label; });
+    result.querySelectorAll('[data-result="team"]').forEach((el) => { el.textContent = r.team; });
+    result.querySelector('[data-result="intro"]').textContent = r.intro;
+    showSummary(answers);
+    loadBooking(r.calendar, answers);
+    current = TOTAL_STEPS + 1;
+    setProgress(current);
     form.hidden = true;
-    document.querySelector('.intake-progress').hidden = true;
     result.hidden = false;
     intake.scrollIntoView({ behavior: 'smooth', block: 'start' });
     result.focus({ preventScroll: true });
   }
 
-  // Booking calendar: prefill the lead's details so they don't retype them
-  function loadBooking(calendarUrl, lead) {
-    const frame = result.querySelector('.booking-frame');
-    if (!calendarUrl) { frame.closest('.result-booking').hidden = true; return; }
-    const [first, ...rest] = (lead.name || '').trim().split(/\s+/);
-    const params = new URLSearchParams();
-    if (first) params.set('first_name', first);
-    if (rest.length) params.set('last_name', rest.join(' '));
-    if (lead.email) params.set('email', lead.email);
-    if (lead.phone) params.set('phone', lead.phone);
-    const query = params.toString();
-    frame.id = calendarUrl.split('/').pop() + '_' + Date.now(); // id format GHL's resizer expects
-    frame.src = calendarUrl + (query ? '?' + query : '');
-    if (!document.querySelector('script[src="' + BOOKING_EMBED_SCRIPT + '"]')) {
-      const script = document.createElement('script');
-      script.src = BOOKING_EMBED_SCRIPT;
-      script.async = true;
-      document.body.append(script);
-    }
-  }
+  document.getElementById('editAnswers').addEventListener('click', () => showStep(TOTAL_STEPS));
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (current < TOTAL_STEPS) { next(); return; } // Enter key on earlier steps
     if (!validate(current)) return;
-    const lead = buildLead();
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-    try {
-      const sent = await sendLead(lead);
-      showResult(lead, sent);
-    } catch (err) {
-      setError("Sorry, we couldn't send your request. Please try again, or email us directly.");
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send my request';
-    }
+    showBooking();
   });
 
   /* ------------------------------------------------------------------------

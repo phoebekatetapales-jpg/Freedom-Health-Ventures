@@ -54,8 +54,8 @@
           <ol class="intake-progress" aria-label="Progress">
             <li data-step-dot="1"><span>Practice</span></li>
             <li data-step-dot="2"><span>Needs</span></li>
-            <li data-step-dot="3"><span>Ordering</span></li>
-            <li data-step-dot="4"><span>Contact</span></li>
+            <li data-step-dot="3"><span>Supplies</span></li>
+            <li data-step-dot="4"><span>Book a call</span></li>
           </ol>
 
           <form class="form intake-form" id="intakeForm" novalidate>
@@ -149,59 +149,38 @@
               </div>
             </fieldset>
 
-            <!-- ---------- STEP 4: Contact ---------- -->
-            <fieldset class="step" data-step="4" hidden>
-              <legend class="step-title" tabindex="-1">Where should we send your quote?</legend>
-              <div class="row2">
-                <label>Full name<input name="name" required autocomplete="name"></label>
-                <label>Role<input name="role" placeholder="e.g., Practice Manager" autocomplete="organization-title"></label>
-              </div>
-              <label>Practice / facility name<input name="org" required autocomplete="organization"></label>
-              <div class="row2">
-                <label>Email address<input name="email" type="email" required autocomplete="email"></label>
-                <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
-              </div>
-              <div class="row2">
-                <label>State<input name="state" autocomplete="address-level1"></label>
-                <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code"></label>
-              </div>
-              <label>Anything else? (optional)<textarea name="message" rows="3" placeholder="Current products, quantities, or brands you use"></textarea></label>
-              <p class="form-note">Please don't include patient information. By submitting, you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
-            </fieldset>
-
             <p class="intake-error" id="intakeError" role="alert"></p>
 
             <div class="intake-nav">
               <button class="btn intake-back" type="button" id="backBtn" hidden>Back</button>
               <button class="btn btn--jade" type="button" id="nextBtn">Continue</button>
-              <button class="btn btn--jade" type="submit" id="submitBtn" hidden>Send my request</button>
+              <button class="btn btn--jade" type="submit" id="submitBtn" hidden>Continue to booking</button>
             </div>
           </form>
 
-          <!-- ---------- RESULT ---------- -->
+          <!-- ---------- STEP 4: Book a call (GoHighLevel calendar) ----------
+               The calendar's own booking form collects name, email and phone. -->
           <div class="intake-result" id="intakeResult" hidden tabindex="-1">
             <span class="eyebrow"><i class="dot"></i><span data-result="label"></span> track</span>
-            <h2 class="section-heading">You're routed to our <span class="accent" data-result="team"></span></h2>
-            <p class="lead" data-result="intro"></p>
+            <h2 class="section-heading">Book a call with our <span class="accent" data-result="team"></span></h2>
+            <p class="lead"><span data-result="intro"></span> Pick a time below, then add your contact details to confirm.</p>
 
-            <!-- Booking calendar (GoHighLevel), loaded by intake.js -->
             <div class="result-booking">
-              <h3>Book a call with the <span data-result="team"></span></h3>
-              <p>Pick a time that works for you and we'll walk through your supply needs and quote.</p>
               <iframe class="booking-frame" title="Schedule an appointment" scrolling="no"></iframe>
+              <p class="form-note">Please don't include patient information. By booking, you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+            </div>
+
+            <div class="result-summary">
+              <h3>Your answers</h3>
+              <dl id="resultSummary"></dl>
+              <button class="result-edit" type="button" id="editAnswers">Change my answers</button>
             </div>
 
             <ol class="result-steps">
-              <li><strong>We review your needs.</strong> Your answers go straight to the <span data-result="team"></span>.</li>
-              <li><strong>You get a custom quote.</strong> Matched to the supplies you selected, with clear pricing.</li>
-              <li><strong>We set up delivery.</strong> One-time orders or recurring deliveries on your schedule.</li>
+              <li><strong>Book your call.</strong> Choose a time and confirm your contact details.</li>
+              <li><strong>Get a custom quote.</strong> Matched to the supplies you selected, with clear pricing.</li>
+              <li><strong>Set up delivery.</strong> One-time orders or recurring deliveries on your schedule.</li>
             </ol>
-            <div class="result-summary">
-              <h3>Your request</h3>
-              <dl id="resultSummary"></dl>
-            </div>
-            <p class="result-preview" id="resultPreview" hidden>Preview mode: this funnel isn't connected to a CRM yet, so nothing was sent.</p>
-            <a class="btn btn--jade" href="index.html">Back to home</a>
           </div>
 
         </div>

@@ -152,7 +152,16 @@
 .result-summary dl div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; font-size: 15px; }
 .result-summary dt { color: var(--gray-600); }
 .result-summary dd { margin: 0; color: var(--forest-900); }
-.result-preview { margin: 0; font-size: 13px; color: var(--gray-600); }
+.result-edit {
+  margin-top: 14px;
+  padding: 0;
+  font: 500 14px var(--sans);
+  color: var(--teal-700);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
 
 @media (max-width: 640px) {
   .intake-form, .intake-result { padding: 24px 20px; }
@@ -169,8 +178,6 @@
   padding-top: 8px;
 }
 .result-booking[hidden] { display: none; }
-.result-booking h3 { margin: 0; font-size: 22px; font-weight: 400; color: var(--forest-900); }
-.result-booking p { margin: 0 0 8px; color: var(--moss-800); }
 .booking-frame {
   width: 100%;
   min-height: 680px;   /* GHL's embed script grows this to fit the calendar */
