@@ -23,7 +23,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 function setMenu(open) {
   nav.classList.toggle('open', open);
   menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.textContent = open ? 'Close' : 'Menu';
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 }
 
 menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
