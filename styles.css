@@ -686,6 +686,10 @@ section { padding: 96px 0; }
   overflow: visible;
   animation: pill-float 5s ease-in-out infinite;
 }
+.pill-spin {
+  transform: rotate(var(--spin, 0deg));
+  transform-origin: 60px 60px;
+}
 .pill-tilt {
   transform: rotate(-35deg);
   transform-origin: 60px 60px;
@@ -763,6 +767,7 @@ section { padding: 96px 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .pill-svg, .pill-ring { animation: none; }
+  .pill-spin { transform: none; }
 }
 
 

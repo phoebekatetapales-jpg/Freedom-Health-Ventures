@@ -162,6 +162,21 @@ function setupPill() {
   const pill = document.querySelector('.features-pill');
   if (!pill) return;
   pill.addEventListener('click', () => pill.classList.toggle('is-open'));
+
+  // Spin the capsule as the page scrolls (one full turn per ~720px of scrolling)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let ticking = false;
+  const spin = () => {
+    const top = pill.getBoundingClientRect().top;
+    if (top < window.innerHeight + 200 && top > -400) {
+      pill.style.setProperty('--spin', (top * -0.5).toFixed(1) + 'deg');
+    }
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(spin); }
+  }, { passive: true });
+  spin();
 }
 
 /* ==========================================================================
