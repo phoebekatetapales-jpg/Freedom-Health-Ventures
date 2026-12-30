@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Freedom Health Ventures — Supply intake funnel (intake.html)
+   Freedom Health Ventures — Supply intake funnel (funnel/index.html)
    --------------------------------------------------------------------------
    One intake form that routes each lead to the right specialty team.
    Steps 1-3 are questions; step 4 is the team's GoHighLevel booking

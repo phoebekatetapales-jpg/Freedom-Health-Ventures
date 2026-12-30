@@ -1,0 +1,7 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/intake.html", "destination": "/funnel/", "permanent": true },
+    { "source": "/intake", "destination": "/funnel/", "permanent": true }
+  ]
+}
